@@ -22,14 +22,12 @@ library(scales) # for prettier axis labels
 theme_set(theme_minimal())
 ```
 
-We have been talking a lot about population growth and rates of replication, but I am guessing it has seemed a little...abstract to many. After all, we keep making these silly assumptions like _everyone doubles themselves each time step_ or _everything is happening all the time all at once_. But of course our biological intuition does not match these assumptions. Most animals, for instance, are born (or hatch), grow, eventually become reproductive, and then reproduce over one or more bouts. They may also be more or less likely to die during different periods of their lives. _None_ of that seems constant or to translate simply to $\lambda$ or $r$. 
+I'm guessing all of our talk about population growth and rates of replication has seemed a little...abstract to many. After all, we keep making these silly assumptions like _everyone doubles themselves each time step_ or _everything is happening all the time all at once_. But of course our biological intuition does not match these assumptions. Most animals, for instance, are born (or hatch), grow, eventually become reproductive, and then reproduce over one or more bouts. They may also be more or less likely to die during different periods of their lives. _None_ of that seems to translate simply to constant $\lambda$ or $r$. 
 
 # Using averages to get around the biology
 First, we should note that when we are discussion the population multiplier, $\lambda$, or intrinsic growth rate, $r$, we are really thinking of the average across the entire population, including those in different stages or ages^[And depending on the study, sexes. Often we just count females and ignore males when thinking about demographics. Males are not exactly rate limiting, after all; they just provide sperm.]. So, for instance, for humans we might simply figure out how much the population grows from one year to the next and then back-calculate what $r$ must be from $N(\text{Year 2}) = N(\text{Year 1}) \times e^{r\times \text{1 year} }$, which is a way to average the _per capita_ growth rate over all of the people, young and old.
 
-But still. There's all this important biology about how long animals live, when they become reproductive, how many offspring they have, and how all of this changes over time. Surely there is some way to work out $\lambda$ or $r$ from _that_ sort of information?
-
-You, my friend, are in luck!
+But still. There's all this important biology about how long animals live, when they become reproductive, how many offspring they have, and how all of this changes over time. Surely there is some way to work out $\lambda$ or $r$ from _that_ sort of information? You, my friend, are in luck!
 
 # From life tables to $R_0$
 
@@ -37,17 +35,12 @@ It is probably easiest to work with a simple example. Let me consider an idealiz
 ```{r}
 #| label: tbl-xlx
 #| tbl-cap: "Table of time steps, $x$, and survivorship, $l_x$, of a cohort of mice"
+
 df <- tibble(x = 0:12, 
              lx = round(exp(-0.25*0:12), 2))
 
 knitr::kable(df, col.names = c("$x$", "$l_x$"))
 ```
-
-
-
-Here $x$ is the time step, in months^[Or whatever time step we're interested... perhaps weeks for _Daphnia_ or years for horses.], from birth ($x=0$) through one year ($x=12$ months). $l_x$ is the probability of surviving to that time^[Why $l_x$? Convention. I'm going to stick with conventions throughout so that if you ever want to look this stuff up you can.]
-
-For fun we can plot this probability of surviving over time (months) on linear (@fig-surv-lin) and logarithmic (@fig-surv-log) scales. 
 
 ```{r}
 #| label: fig-surv-lin
@@ -63,10 +56,9 @@ ggplot(df, aes(x, lx)) +
 ```
 
 
-
 ```{r}
 #| label: fig-surv-log
-#| fig-cap: "Average survivorship of imaginary mice over 12 months on a logarithmic scale. Data in @tbl-xlx."
+#| fig-cap: "Same as #fig-surv-lin, but with a logarithmic y-axis."
 #| fig-alt: "A line showing how survivorship on this logarithmic y-axis declines linearly with age on the x-axis"
 #| column: margin
 #| message: false
@@ -78,7 +70,13 @@ ggplot(df, aes(x, lx)) +
   scale_y_log10(breaks = c(0.05, 0.1, 0.2, 0.5,1))
 ```
 
-Notice that on a logarithmic scale, the decline in survival is constant. This is a hint that the probability of surviving from month to month is essentially the same---a constant rate---whether young or old. Indeed, I assumed a 75% chance of survival per month. (And this is a reminder that constant decline is very similar to constant increase _a la_ exponential growth models.)
+
+
+Here $x$ is the time step, in months^[Or whatever time step we're interested... perhaps weeks for _Daphnia_ or years for horses.], from birth ($x=0$) through one year ($x=12$ months). $l_x$ is the probability of surviving to that time^[Why $l_x$? Convention. I'm going to stick with conventions throughout so that if you ever want to look this stuff up you can.]
+
+For fun we can plot this probability of surviving over time (months) on linear (@fig-surv-lin) and logarithmic (@fig-surv-log) scales. 
+
+Notice that on a logarithmic scale, the decline in survival is constant. This is a hint that the probability of surviving from month to month is essentially the same---a constant rate---whether young or old. Indeed, I assumed a 75% chance of survival per month. (Remember, a constant rate of increase or _decrease_ will be linear on a logarithmic y-axis.)
 
 Second, we can add into our table the average reproductive success from individuals of each stage or age. Importantly, this is averaged across all of the individuals, whether they reproduce or not, and have large or small clutches^[Also, let's assume we are only tracking female survival and reproduction; the males can be safely ignored.]. Importantly---and perhaps obviously---this only accounts for individuals alive to actually reproduce. So we can think of it as the average clutch size of (live) females of age $x$.  We call this value age-specific "fecundity" and represent with the symbol $m_x$. 
 
@@ -93,10 +91,10 @@ knitr::kable(df, col.names = c("$x$", "$l_x$", "$m_x$"))
 
 Now here's the question: would a population of mice with these patterns of survivorship ($l_x$) and fecundity ($m_x$) grow? Shrink? Just replace itself?
 
-Initially this is a hard thing to answer. Sure, females that are 5+ months old produce a lot of babies, but relatively few mice actually survive to that age. Moreover, how do we merge these gains and losses in a coherent way to estimate the population growth rate? 
+This seems hard to answer. Sure, females that are 5+ months old produce a lot of babies, but few mice actually survive to that age. Moreover, how do we merge these gains and losses in a coherent way to estimate the population growth rate? 
 
 
-A first step is to rephrase our question in a more tractable form: _What is the expected reproductive output of the average (female) mouse over her entire expected lifetime?_ We will call this value $R_0$. 
+The key is to rephrase our question in a more tractable form: _What is the expected reproductive output of the average female over her entire expected lifetime?_ We will call this value $R_0$. 
 
 If a female just replaces herself, on average ($R_0 = 1)$, then the population must be just replacing itself, yes? And if a female produces two offspring, on average ($R_0 = 2$), then the population must double in each generation, meaning it is growing (fast!). If instead an average female only generated 3/4 of an offspring, on average ($R_0 = 0.75$), over her entire lifespan then she not even replacing herself and the population would shrink (by 25% a generation). Let's see how this works. 
 
@@ -110,9 +108,9 @@ df <- df %>%
 knitr::kable(df, col.names = c("$x$", "$l_x$", "$m_x$", "$l_x m_x$"))
 ```
 
-We can see that we expect no reproductive output from 1-month-olds or two-month-olds---they are pretty likely to survive to these stages, but their fecundity is zero. We then expect a bit less than half of the mice to survive to 3-months, and each of those would have, on average, half an offspring, which means we expect the average mouse to have a reproductive output of a bit less than quarter in their third year. We can also see that the gains in fecundity---bigger clutches---of older mice are offset by their lower survivorship---probability of surviving to that point---which means we get about the same expected reproductive output from 3--7 month-olds! 
+We can see that we expect no reproductive output from 1-month-olds or two-month-olds---they are pretty likely to survive to these stages, but their fecundity is zero. We then expect a bit less than half of the mice to survive to 3-months, and each of those would have, on average, half an offspring, which means we expect the average mouse to have a reproductive output of a bit less than quarter in their third month. We can also see that the gains in fecundity---bigger clutches---of older mice are offset by their lower survivorship---probability of surviving to that point---which means we get about the same expected reproductive output from 3--7 month-olds! 
 
-Now, finally, to get the expected reproductive output of the average mouse over its entire expected lifespan^[For some people it is helpful to think of this as the average fecundity weighted by the probability of survival. Does that help?]---from mice age zero to mice age 12 months---we can simply add up these $l_x m_x$'s. That's it! Or mathematically^[And calling $L$ the lifespan of the animal], 
+Now, finally, to get the expected reproductive output of the average mouse over its entire expected lifespan, $L$^[For some people it is helpful to think of this as the average fecundity weighted by the probability of survival. Does that help?]---from mice age zero to mice age 12 months---we can simply add up these $l_x m_x$'s. That's it! Or mathematically, 
 
 $$
 R_0 = \sum_{x=0}^{x=L} l_x \times m_x.
@@ -122,7 +120,7 @@ $$
 ```{r}
 #| label: fig-repr
 #| fig-cap: "Monthly and cumulative expected reproductive output from our example. See @tbl-xlxmx-lxmx for data."
-#| fig-alt: "vertical bars showing the year amount of lx times mx with age along the x-axis and a line that shows the constantly cumulative sum of lx times mx with age"
+#| fig-alt: "vertical bars showing the monthly amount of lx times mx with age along the x-axis and a line that shows the constantly cumulative sum of lx times mx with age"
 #| column: margin
 
 ggplot(df, aes(x=x, y = lxmx)) + 
@@ -133,7 +131,7 @@ ggplot(df, aes(x=x, y = lxmx)) +
   ylab(expression(paste(l[x], m[x])))
 ```
 
-See @fig-repr to the right showing the $l_x m_x$ values (bars) for each time step, $x$, as well as the cumulative sum of those values (line). Here, that sum is $R_0 = `r with(df, sum(lxmx))`$.
+See @fig-repr showing the $l_x m_x$ values (bars) for each time step, $x$, as well as the cumulative sum of those values (line). Here, that sum is $R_0 = `r with(df, sum(lxmx))`$, which we see as the final point on the graph when $x=12$.
 
 So, should we expect our hypothetical mouse population to shrink, stay the same, or grow? You now have all of the information. What do you think?
 
@@ -141,7 +139,7 @@ So, should we expect our hypothetical mouse population to shrink, stay the same,
 
 So I promised we would get to our more traditional metrics of population growth: $\lambda$ and $r$. For that we just have one or one-and-a-half steps. 
 
-Recall that $R_0$ is the expected reproductive output of an average female over her expected lifespan, but it can also work as a multiplier. If $R_0 = 2$ then a population of 100 mice would become 200 in the next generation, yes? This is very much like $\lambda$, only its time span is a generation rather than a time step (e.g., year or month). Mathematically we can write:
+Recall that $R_0$ is the expected reproductive output of an average female over her expected lifespan, but it can also work as a multiplier. If $R_0 = 2$ then a population of 100 mice would become 200 in the next generation, yes? This is very much like $\lambda$, only its time span is a generation rather than a time step (e.g., month). Mathematically we can write:
 
 $$
 R_0 = \lambda^T,

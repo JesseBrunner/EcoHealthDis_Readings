@@ -1,7 +1,7 @@
 ---
 title: "The axes of interactions"
 #date: "`r Sys.Date()`"
-author-meta: "Jesse Brunner"
+#author-meta: "Jesse Brunner"
 format:
   pdf: default
   html: 
@@ -25,7 +25,7 @@ theme_set(theme_minimal())
 
 From time immemorial`^[How's that for a first line?] species have interacted. One species might have stolen another's food, or eaten some or part of the other species, or found a way to make a living on or inside the other one. Or perhaps they helped each other, directly or indirectly. And often, one would assume, they mostly ignored each other. Or, for a visceral introduction, see any nature documentary. Species interact, often, in myriad ways. 
 
-My purpose, here, is to bring some clarity to these _inter_specific interactions, to provide some axes along which to sort these interactions, if not to provide clear-cut bins in which every interaction can comfortably fit. So let's start at the beginning.
+My purpose, here, is to bring some clarity to these _inter_ specific interactions, to provide some axes along which to sort these interactions, if not to provide clear-cut bins in which every interaction can comfortably fit. So let's start at the beginning.
 
 # The _matrix_ of interactions
 
@@ -48,7 +48,7 @@ I'm guessing you've seen most of these labels, although amensalisms are not ofte
 
 # _Axes_ of interactions
 
-Not so fast! While we often see the range of interspecific interactions in the form of a nice, neat table, the effects of the interactions on each player are much more accurately thought of as _continuous_.  For instance, one interaction might be _slightly_ negative, bordering on neutral, while anothr might be strongly negative. Are those equivalent? Probably not. So instead of thinking of interactions as falling into one of these bins in the table, imagine them as occurring along axes of interaction strengths^[The actual numbers in the plot do not mean much... just the sign and magnitude.] representing the effect on each of the two interacting species (@fig-axes1).
+Not so fast! While we often see the range of interspecific interactions in the form of a nice, neat table, the effects of the interactions on each player are much more accurately thought of as _continuous_.  For instance, one interaction might have _slightly_ negative, bordering on neutral effects on the other player, while another interaction might be strongly negative. Are those equivalent? Probably not. So instead of thinking of interactions as falling into one of these bins in the table, imagine them as occurring along axes of interaction strengths^[The actual numbers in the plot do not mean much... just the sign and magnitude.] representing the effect on each of the two interacting species (@fig-axes1).
 
 ```{r}
 #| label: fig-axes1
@@ -66,7 +66,7 @@ ggplot(df, aes(A, B)) +
   geom_hline(yintercept = 0) + 
   geom_vline(xintercept = 0) + 
   geom_text(aes(label = label), angle = 30) + 
-  annotate(geom = "point", x = -0.1, y=0.8, color = "red") + 
+  annotate(geom = "point", x = -0.05, y=0.8, color = "red") + 
   coord_cartesian(ylim = c(-1.5, 1.5), xlim = c(-1.5, 1.5)) +
   labs(y = "Effect on Species B", x = "Effect on Species A") +
   theme_minimal()
@@ -77,7 +77,7 @@ You will see the same labels, but the boundaries between them are intentionally 
 
 # Many interactions means muddled categorization
 
-Another key problem with our nice, neat categorization is that a particular interaction can exist at multiple places on the axes at the same time!^[In part, because while we are considering just two species, there are many individuals of each species that interact.]  Let's make our example (the red dot, in @fig-axes1) more specific.  [_Staphylococcus aureus_](https://en.wikipedia.org/wiki/Staphylococcus_aureus) is a common and normal part of our skin and even gut microbiota. Our interaction with _S. aureus_ is rather like the dot I drew on the graph, above. Except  _S. aureus_ is _also_ known for causing horrendous skin infections, blood and bone infections, and food poisoning which are collectively linked to tens of thousands of deaths a year in the U.S.A. So...is it a parasite or commensal? <shrug> Whatever we call it, we can represent the interactions between _S. aureus_ and its hosts as a smear of points on the axes, from closer to commensal to more parasitic (@fig-axes2).
+Another key problem with our nice, neat categorization is that a particular interaction can exist at multiple places on the axes at the same time!^[In part, because while we are considering just two species, there are many individuals of each species that interact.]  Let's make our example (the red dot, in @fig-axes1) more specific.  [_Staphylococcus aureus_](https://en.wikipedia.org/wiki/Staphylococcus_aureus) is a common and normal part of our skin and even gut microbiota. Our interaction with _S. aureus_ is rather like the dot I drew on the graph, above. Except  _S. aureus_ is _also_ known for causing horrendous skin infections, blood and bone infections, and food poisoning which are collectively linked to tens of thousands of deaths a year in the U.S.A. So...is it a parasite^[We might also call it a pathogen. There are various lines drwan between parasite and pathogen, but often it just amounts to size. Very small parasites are usually called pathogens. Here, we'll just stick with the term parasite.] or a commensal? <shrug> Whatever we call it, we can represent the interactions between _S. aureus_ and its hosts as a smear of points on the axes, from closer to commensal to more parasitic (@fig-axes2).
 
 ```{r}
 #| label: fig-axes2
@@ -100,7 +100,7 @@ last_plot() +
 
 
 # Symbioses are fluid
-Why does this normal, largely benign commensal-ish bacterium occasionally kill people? The short answer is that context matters. Yes, there are more virulent types that have in one way or another picked up the genetic capacity to secrete enzymes, toxins, and so on that can turn them from potentially harmful to outright dangerous^[Bacteria are famously, ah...permissive of sharing mobile genetic elements, recombination, and so on.]. But more broadly, _S. aureus_ tends to be an opportunistic infection. 
+Why does this normal, largely benign commensal-ish bacterium occasionally kill people? The short answer is that context matters. Yes, there are more virulent types that have in one way or another picked up the genetic capacity to secrete enzymes, toxins, and so on that can turn them from potentially harmful to outright dangerous^[Bacteria are famously, ah...promiscuous in sharing mobile genetic elements, recombination, and so on.]. But more broadly, _S. aureus_ tends to be an opportunistic parasite. 
 
 These bacteria happily make a living on the skin of many people, primarily digesting dead skin and whatever else is available. However, given the opportunity it may well enter a wound in the skin and start to grow; it's a nice warm, wet, nutrient rich environment, after all! It hasn't changed, but the nature of the relationships has; you now have a pus-filled wound^[The pus is mostly white blood cells attacking the bacteria.]. And if the host's immune system is unable to control _S. aureus_'s growth, well that's a problem.
 
@@ -110,7 +110,7 @@ Yes, both examples are opportunistic parasites, but the same context dependence 
 
 Even mutalisms can turn sour. Just like when a friend overstays their welcome, seemingly mutualistic interactions can become commensal or even parasitic given the right setting. One cool example comes from mycorrhizal fungi who typically provide hard-to-get nutrients, such as phosphorus, to their hosts plants, who in return provide sugars. What happens if you fertilize the plant with phosphorus? It stops giving the myrorrhizae sugars and may even kick them out^[(See, for instance, [Kiers et al. 2011. Reciprocal rewards stabilize cooperation in the mycorrhizal symbiosis. Science 333:880-882.](https://www.researchgate.net/publication/51566071_Reciprocal_Rewards_Stabilize_Cooperation_in_the_Mycorrhizal_Symbiosis))]. What were once key business partners suddenly became free-loading parasites! 
 
-Many things can push a relatively benign symbiosis towards a more parasitic interaction (or vice versa). Temperature can be very important for microbial symbioses in ectotherms. Nutrient and energetic status of the host is often important, too. Dose and immune status (think immunocompromised vs. tolerant hosts) and the presence of other organisms can all change the nature of a symbiotic relationship. We will discuss some of these factors, but honestly, the range of important factors span the whole of immunology and physiology and nutrition and ecology. Suffice to say, what may clearly be a parasite in one context may be a commensal or even a mutualist in another. 
+Many things can push a relatively benign symbiosis towards a more parasitic interaction (or vice versa). Temperature can be very important for microbial symbioses in ectotherms. Nutrient and energetic status of the host is often important, too. Dose and immune status (think immunocompromised vs. immunocompetent hosts) and the presence of other organisms can all change the nature of a symbiotic relationship. We will discuss some of these factors, but honestly, the range of important factors span the whole of immunology and physiology and nutrition and ecology. Suffice to say, what may clearly be a parasite in one context may be a commensal or even a mutualist in another. 
 
 # Other dimentions
 
@@ -118,7 +118,7 @@ We define interspecific interactions in all sorts of ways beyond just their rela
 
 ## Closeness or duration of the interaction
 
-You have probably learned about "symbioses"^[And probably equated them, wrongly, with mutualisms.]. The term symbiosis is Latin derived from the Greek sumbiōsis ‘a living together’, which is derived from from sumbios or ‘companion’. In English, symbiosis means two different organisms living in close physical proximity for long periods. Often one player is larger and plays host to the other, which is often called a symbiont. So while an epiphyte^[A plant growing on another plant.] growing on a host tree might be considered a symbiont the same way that rhizobial bacteria are, since they are much closer to the same size this designation is rarely used. Lastly, while the relationship is often thought of as mutually advantageous, it need not be the case. So most parasitisms would be symbioses, predation and herbivory usually would not. 
+You have probably learned about "symbioses"^[And probably equated them, wrongly, with mutualisms.]. The term symbiosis is Latin derived from the Greek sumbiōsis ‘a living together’, which is derived from from sumbios or ‘companion’. In English, symbiosis means two different organisms living in close physical proximity for long periods. Often one player is larger and plays host to the other, which is often called a symbiont. So while an epiphyte^[A plant growing on another plant.] growing on a host tree might be considered a symbiont the same way that rhizobial bacteria are, since they are much closer to the same size this designation is rarely used. Lastly, while the relationship is often thought of as mutually advantageous, it need not be the case. So most parasitisms would be symbioses^[Mistletoe is a parasitic epiphyte!], predation and herbivory usually would not. 
 
 ## Parts or wholes, one vs. many
 
